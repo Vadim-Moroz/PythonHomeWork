@@ -21,5 +21,6 @@ from apps import pizza
 urlpatterns = [
     # Визначає базовий URL-шлях для застосунків проєкту та підключає його URL-маршрути
     path('pizzas',include('apps.pizza.urls')),
+    path('pizza_shops',include('apps.pizza_shops.urls')),
 
 ]
