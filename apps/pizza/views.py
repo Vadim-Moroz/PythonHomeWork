@@ -1,17 +1,17 @@
-from typing import Any
+# from typing import Any
 
-from django.db.models import Q, Min, Max, Count, QuerySet
-from rest_framework import status
+# from django.db.models import Q, Min, Max, Count
+# from rest_framework import status
 from rest_framework.request import Request
-from rest_framework.response import Response
+# from rest_framework.response import Response
 # from rest_framework.views import APIView
-from rest_framework.generics import GenericAPIView, ListCreateAPIView, RetrieveDestroyAPIView
+from rest_framework.generics import GenericAPIView, ListCreateAPIView, RetrieveUpdateDestroyAPIView
 
-from apps import pizza
+# from apps import pizza
 from apps.pizza.filter import filter_pizza
 from apps.pizza.serialazers import PizzaSerializers
 from apps.pizza.models import PizzaModel
-from rest_framework.mixins import ListModelMixin,RetrieveModelMixin,CreateModelMixin,UpdateModelMixin,DestroyModelMixin
+# from rest_framework.mixins import ListModelMixin,RetrieveModelMixin,CreateModelMixin,UpdateModelMixin,DestroyModelMixin
 
 # клас для отримання списку записів та створення нових записів
 # class PizzaListCreateView(APIView):
@@ -21,13 +21,21 @@ from rest_framework.mixins import ListModelMixin,RetrieveModelMixin,CreateModelM
              # отримує дані з бази даних
 #         qs=PizzaModel.objects.all()
              # отримує дані з бази даних відповідно до зазначених фільтрів
+             # Q використовується для можливості використання логічних умов
+             # | означає "or' - хоч одна умова має виконуватися
+             # & означає "and" - обидві умови мають виконуватися
+             # exclude означає що виключає отримання об'єкта з полем відповідного значення
+             # order_by сортує за відповідними полями в зазначеній послідовності
+             # reverse змінює порядок сортування на протилежний
 #         # pizzas=PizzaModel.objects.filter(Q(size__gt=5)|Q(name='')&Q()).exclude(size=310).order_by('price','size').reverse()
              # отримує певну кількість даних з бази даних
-#           pizzas=PizzaModel.objects.all()[:2]
+             # перше значення визначає індекс включно з якого починає брати дані а друге це кінцевий індекс який не включається
+             # якщо перше значення відсутнє то відлік починається з 0
+#         # pizzas=PizzaModel.objects.all()[:2]
              # отримує певні поля даних
 #         # pizzas=PizzaModel.objects.all().values('id','name','price')
              # визначає максимальне та мінімальне значення даних price
-#         # agregete=PizzaModel.objects.aaggregate(Min('price'),Max('price'))
+#         # agregete=PizzaModel.objects.aggregate(Min('price'),Max('price'))
              # групує записи за size та підраховує їх кількість
 #         # anotate=PizzaModel.objects.values('size').annotate(count=Count('size'))
 #         # print(anotate)
@@ -37,7 +45,6 @@ from rest_framework.mixins import ListModelMixin,RetrieveModelMixin,CreateModelM
 #         serializer=PizzaSerializers(qs,many=True)
              # повертає дані зі статусом HTTP 200
 #         return Response(serializer.data, status=status.HTTP_200_OK)
-#         return Response("od")
 #
              # додає новий запис в базі даних
 #     def post(self,request, *args, **kwargs):
@@ -104,15 +111,19 @@ from rest_framework.mixins import ListModelMixin,RetrieveModelMixin,CreateModelM
 #         return Response(status=status.HTTP_204_NO_CONTENT)
 
 # клас для отримання списку записів та створення нових записів
+# GenericAPIView додає готові механізми роботи з queryset, серіалізаторами та пошуком об'єктів у базі даних
+# для реалізації CRUD-операції використовує відповідні mixins
 # class PizzaListCreateView(GenericAPIView,ListModelMixin,CreateModelMixin):
-        # отримує дані з бази даних
+        # Виконує запит до бази даних лише тоді коли це потрібно
 #     # queryset = PizzaModel.objects.all()
-        # визначає клас серіалізатора
+        # визначає клас серіалізатора для валідації
+        # generics дозволяє не створювати вручну для кожного HTTP-запиту серіалізатор
 #     serializer_class = PizzaSerializers
 #
         # метод отримання записів з бази даних
+        # дозволяє динамічно змінювати умови отримання записів
 #     def get_queryset(self):
-            # отримує записи
+            # отримує об'єкт поточного HTTP-запиту
 #         request:Request=self.request
             # фільтрує за допомогою метода filter_pizza та повертає записи
 #         return filter_pizza(request.query_params)
@@ -126,31 +137,34 @@ from rest_framework.mixins import ListModelMixin,RetrieveModelMixin,CreateModelM
 #         return super().create(request, *args, **kwargs)
 
         # отримує всі дані
-    # def get(self, request: Request, *args, **kwargs):
+#     def get(self, request: Request, *args, **kwargs):
             # викликає метод для фільтрування даних за параметром
-    #     qs=filter_pizza(request.query_params)
+#         qs=filter_pizza(request.query_params)
             # створює серіалізатора PizzaSerializers з даними (qs)
-    #     serializer=PizzaSerializers(qs,many=True)
+#         serializer=PizzaSerializers(qs,many=True)
             # повертає дані зі статусом HTTP 200
-    #     return Response(serializer.data, status=status.HTTP_200_OK)
-    #
+#         return Response(serializer.data, status=status.HTTP_200_OK)
+
         # додає новий запис в базі даних
-    # def post(self, request, *args, **kwargs):
+#     def post(self, request, *args, **kwargs):
             # створює серіалізатора PizzaSerializers з новими переданими користувачем даними (request.data)
-    #     serializer= PizzaSerializers(data=request.data)
+#         serializer= PizzaSerializers(data=request.data)
             # валідує дані або генерує помилку якщо дані не пройшли валідацію
-    #     serializer.is_valid(raise_exception=True)
+#         serializer.is_valid(raise_exception=True)
             # записує дані та зберігає зміни
-    #     serializer.save()
+#         serializer.save()
             # Повертає створений об'єкт зі статусом HTTP 201
-    #     return Response(serializer.data, status=status.HTTP_201_CREATED)
+#         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
 # Клас для отримання, оновлення та видалення запису за ідентифікатором
+# GenericAPIView додає готові механізми роботи з queryset, серіалізаторами та пошуком об'єктів у базі даних
+# для реалізації CRUD-операції використовує відповідні mixins
 # class PizzaRetrieveUpdateDestroyView(GenericAPIView,RetrieveModelMixin,UpdateModelMixin,DestroyModelMixin):
-#
-        # отримує дані з бази даних
+        # Виконує запит до бази даних лише тоді коли це потрібно
+        # Формує Queryset для отримання всіх записів
 #     queryset=PizzaModel.objects.all()
-        # визначає клас серіалізатора
+        # визначає клас серіалізатора для валідації
+        # generics дозволяє не створювати вручну для кожного HTTP-запиту серіалізатор
 #     serializer_class = PizzaSerializers
 
         # отримує записи за ідентифікатором за допомогою методу retrieve із класу RetrieveModelMixin
@@ -170,19 +184,33 @@ from rest_framework.mixins import ListModelMixin,RetrieveModelMixin,CreateModelM
 #         return super().destroy(request, *args, **kwargs)
 
 # клас для отримання списку записів та створення нових записів
+# ListCreateAPIView використовує ListModelMixin та CreateModelMixin
+# ListModelMixin отримує записи через get_queryset() та викликає серіалізатор та повертає статус HTTP 200
+# CreateModelMixin викликає серіалізатор, виконує валідацію, зберігає новий об'єкт та повертає статус HTTP 201
+# якщо дані не пройшли валідацію, DRF повертає HTTP 400.
 class PizzaListCreateView(ListCreateAPIView):
+        # Формує Queryset для отримання всіх записів
+        # Виконує запит до бази даних лише тоді коли це потрібно
     # queryset = PizzaModel.objects.all()
+        # визначає клас серіалізатора для валідації
+        # generics дозволяє не створювати вручну для кожного HTTP-запиту серіалізатор
     serializer_class = PizzaSerializers
 
     # метод отримання записів з бази даних
+    # дозволяє динамічно змінювати умови отримання записів
     def get_queryset(self):
-        # отримує записи
+        # отримує об'єкт поточного HTTP-запиту
         request:Request=self.request
         # фільтрує за допомогою метода filter_pizza та повертає записи
         return filter_pizza(request.query_params)
 
 # клас для отримання, оновлення та видалення запису за ідентифікатором
-class PizzaRetrieveUpdateDestroyView(RetrieveDestroyAPIView):
+# RetrieveUpdateDestroyAPIView використовує RetrieveModelMixin, UpdateModelMixin та DestroyModelMixin
+# Метод get_object() із GenericAPIView шукає об'єкт за pk, якщо об'єкт не знайдено, DRF повертає HTTP 404
+# RetrieveModelMixin отримує об'єкт та повертає HTTP 200
+# UpdateModelMixin викликає серіалізатор, валідує дані, оновлює об'єкт та повертає HTTP 200
+# DestroyModelMixin видаляє об'єкт та повертає HTTP 204
+class PizzaRetrieveUpdateDestroyView(RetrieveUpdateDestroyAPIView):
     # отримує дані з бази даних
     queryset=PizzaModel.objects.all()
     # визначає клас серіалізатора

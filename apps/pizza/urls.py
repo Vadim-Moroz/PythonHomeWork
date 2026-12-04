@@ -6,5 +6,9 @@ urlpatterns = [
     # Запити для класу PizzaListCreateView
     path('',PizzaListCreateView.as_view()),
     # Запити для класу PizzaRetrieveUpdateDestroyView з використанням ідентифікатора
+    # path отримує частину маршруту з
+    # int тип параметра
+    # pk використовується в методах для пошуку об'єкта що має таки ідентифікатор
+    # as_view використовується для перетворення класу представлення на функцію
     path('/<int:pk>',PizzaRetrieveUpdateDestroyView.as_view()),
 ]

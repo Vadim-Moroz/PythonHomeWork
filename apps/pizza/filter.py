@@ -4,9 +4,10 @@ from rest_framework.exceptions import ValidationError
 
 from apps.pizza.models import PizzaModel
 
-# Фільтрує отримані дані за запитом
+# Фільтрує записи за HTTP-запитом
+# QuerySet представляє набір записів із бази даних
 def filter_pizza(query:QueryDict)->QuerySet:
-    # Отримує дані
+    # Виконує запит до бази даних лише тоді коли це потрібно
     qs=PizzaModel.objects.all()
     # Перебирає ключі та значення параметрів запиту
     for k,v in query.items():
@@ -18,8 +19,8 @@ def filter_pizza(query:QueryDict)->QuerySet:
             case "price_lt":
                 # Фільтрує за ціною менше зазначеної
                 qs=qs.filter(price__lt=v)
-                # Генерує помилку у випадку відсутності доступної фільтрації
             case _:
+                # Генерує помилку у випадку відсутності доступної фільтрації
                 raise ValidationError(f"Pizza {k} is not valid")
     # Повертає відфільтрований масив даних
     return qs
