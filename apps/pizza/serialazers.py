@@ -5,6 +5,7 @@ from apps.pizza.models import PizzaModel
 
 
 # Клас який валідує отримані дани та перетворює на дані для JSON-відповіді
+# ModelSerializer автоматично створює поля та методи create і update
 class PizzaSerializers(serializers.ModelSerializer):
     # Визначає модель та поля які має ця модель
     # Також виконує всі методи: створення, оновлення і тд без необхідності їх написання
@@ -15,6 +16,9 @@ class PizzaSerializers(serializers.ModelSerializer):
         fields = ('id','name','size','price','created_at','updated_at')
         # Використання всіх полів моделі
         # fields = '__all__'
+
+    # Нижче наведено альтернативний варіант реалізації
+    # через звичайний serializers.Serializer, у якому поля та методи create і update потрібно писати вручну
 
     # read_only=True означає, що поле доступне лише для читання і не може бути змінене через вхідні дані
     # Поле ідентифікатора
@@ -39,7 +43,7 @@ class PizzaSerializers(serializers.ModelSerializer):
 
     # Метод для оновлення існуючого об'єкта при валідних даних
     # def update(self, instance, validated_data:dict):
-            # проходить через валідовані дані те витягає індекс та значення
+            # проходить через валідовані дані те витягає ключ та значення
     #     for k,v in validated_data.items():
                 # Записує нові зміни v для поля k об'єкта instance
     #         setattr(instance, k, v)

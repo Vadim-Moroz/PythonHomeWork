@@ -12,5 +12,5 @@ class BaseModel(models.Model):
     # auto_now_add автоматично встановлює дату й час при створенні об'єкта
     created_at = models.DateTimeField(auto_now_add=True)
     # Дата та час останнього збереження об'єкта
-    # auto_now оновлює дату й час при зміні параметра об'єкта
+    # auto_now оновлює дату й час при збереженні об'єкта
     updated_at = models.DateTimeField(auto_now=True)

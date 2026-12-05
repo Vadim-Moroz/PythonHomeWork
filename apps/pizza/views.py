@@ -84,6 +84,7 @@ from apps.pizza.models import PizzaModel
 #         try:
                 # отримує запис із бази даних за ідентифікатором
 #             pizzas=PizzaModel.objects.get(pk=pk)
+            # якщо запит повертає помилку то except ловить її та виконує зазначену дію
 #         except PizzaModel.DoesNotExist:
                 # повертає відповідний текст та статус 404
 #             return Response({'details' : 'Not found'},status=status.HTTP_404_NOT_FOUND)
@@ -104,6 +105,7 @@ from apps.pizza.models import PizzaModel
 #         try:
                 # отримує запис із бази даних за ідентифікатором та видаляє його
 #             PizzaModel.objects.get(pk=pk).delete()
+            # якщо запит повертає помилку то except ловить її та виконує зазначену дію
 #         except PizzaModel.DoesNotExist:
                 # повертає відповідний текст та статус 404
 #             return Response({'details' : 'Not found'},status=status.HTTP_404_NOT_FOUND)
@@ -135,26 +137,6 @@ from apps.pizza.models import PizzaModel
         # створює записи за допомогою методу create із класу CreateModelMixin
 #     def post(self, request: Request, *args: Any, **kwargs: Any) -> Response:
 #         return super().create(request, *args, **kwargs)
-
-        # отримує всі дані
-#     def get(self, request: Request, *args, **kwargs):
-            # викликає метод для фільтрування даних за параметром
-#         qs=filter_pizza(request.query_params)
-            # створює серіалізатора PizzaSerializers з даними (qs)
-#         serializer=PizzaSerializers(qs,many=True)
-            # повертає дані зі статусом HTTP 200
-#         return Response(serializer.data, status=status.HTTP_200_OK)
-
-        # додає новий запис в базі даних
-#     def post(self, request, *args, **kwargs):
-            # створює серіалізатора PizzaSerializers з новими переданими користувачем даними (request.data)
-#         serializer= PizzaSerializers(data=request.data)
-            # валідує дані або генерує помилку якщо дані не пройшли валідацію
-#         serializer.is_valid(raise_exception=True)
-            # записує дані та зберігає зміни
-#         serializer.save()
-            # Повертає створений об'єкт зі статусом HTTP 201
-#         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
 # Клас для отримання, оновлення та видалення запису за ідентифікатором
 # GenericAPIView додає готові механізми роботи з queryset, серіалізаторами та пошуком об'єктів у базі даних
@@ -211,9 +193,11 @@ class PizzaListCreateView(ListCreateAPIView):
 # UpdateModelMixin викликає серіалізатор, валідує дані, оновлює об'єкт та повертає HTTP 200
 # DestroyModelMixin видаляє об'єкт та повертає HTTP 204
 class PizzaRetrieveUpdateDestroyView(RetrieveUpdateDestroyAPIView):
-    # отримує дані з бази даних
+    # формує лінивий QuerySet, який містить умови отримання записів
     queryset=PizzaModel.objects.all()
     # визначає клас серіалізатора
     serializer_class = PizzaSerializers
-    # визначає які методи доступні в цьому класі
-    http_method_names = ['get','post','put','delete']
+    # визначає дозволені HTTP-методи для цього класу
+    # GET отримує запис, PUT повністю оновлює запис,
+    # PATCH частково оновлює запис, DELETE видаляє запис
+    http_method_names = ['get', 'put', 'patch', 'delete']
