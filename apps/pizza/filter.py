@@ -1,9 +1,10 @@
 from django.db.models import QuerySet
-from django.db.models import QuerySet
 from django.http import QueryDict
+
 from rest_framework.exceptions import ValidationError
 
 from apps.pizza.models import PizzaModel
+
 
 # Фільтрує записи за HTTP-запитом
 # QuerySet представляє набір записів із бази даних

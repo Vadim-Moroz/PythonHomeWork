@@ -4,6 +4,7 @@ from rest_framework import serializers
 from apps.pizza.serialazers import PizzaSerializers
 from apps.pizza_shops.models import PizzaShopModel
 
+
 # Клас який валідує отримані дани та перетворює на дані для JSON-відповіді
 class PizzaShopSerializers(serializers.ModelSerializer):
     # Визначає що дані(many=True визначає що взаємодіє з всіма об'єктами),

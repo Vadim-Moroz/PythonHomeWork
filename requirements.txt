@@ -1,11 +1,27 @@
 # Бібліотеки які потрібні для запуску проекту
+# Підтримка ASGI та синхронного/асинхронного коду Django
 asgiref==3.13.0
+# Вебфреймворк
 Django==6.1.3
+# Завантаження змінних середовища з .env
+django-dotenv==1.4.2
+# Анотації типів для Django
 django-stubs==6.1.2
+# Доповнення до типізації Django
 django-stubs-ext==6.1.2
+# Створення REST API
 djangorestframework==3.18.3
-djangorestframework-stubs==3.18.2
+# Анотації типів для DRF
+djangorestframework-stubs==3.18.
+# Сортування імпортів Python
+isort==9.0.2
+# Драйвер MySQL для Django
+mysqlclient==2.3.2
+# Розбір SQL-запитів, залежність Django
 sqlparse==0.6.1
+# Анотації типів для PyYAML
 types-PyYAML==6.0.12.20261122
+# Додаткові можливості типізації Python
 typing_extensions==4.16.0
+# База часових поясів, необхідна на Windows
 tzdata==2026.6
