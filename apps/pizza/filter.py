@@ -33,7 +33,6 @@ class PizzaFilter(filters.FilterSet):
             'size',
             'created_at',
             'updated_at',
-            'pizza_shops_id',
         }
     )
     # Фільтрує піци, назва яких починається з зазначеного тексту
