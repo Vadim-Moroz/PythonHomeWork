@@ -1,5 +1,6 @@
 from django_filters import rest_framework as filters
 
+
 # Створює клас фільтрації, який успадковується від FilterSet
 class PizzaFilter(filters.FilterSet):
     # Фільтрує піци, ціна яких менша за передане значення
@@ -7,7 +8,7 @@ class PizzaFilter(filters.FilterSet):
     # Фільтрує піци, ціна яких більша за передане значення
     gt = filters.NumberFilter(field_name='price', lookup_expr='gt')
     # Фільтрує піци, ціна яких дорівнює за передане значення
-    eq = filters.NumberFilter(field_name='price', lookup_expr='eq')
+    eq = filters.NumberFilter(field_name='price')
 
     # Дозволяє сортувати записи за вказаними полями моделі у порядку зростання (ASC) або спадання (DESC)
     order=filters.OrderingFilter(
@@ -26,4 +27,4 @@ class PizzaFilter(filters.FilterSet):
     # Фільтрує піци, назва яких закінчується зазначеним текстом
     name_end = filters.CharFilter(field_name='name', lookup_expr='endswith')
     # Фільтрує піци, назва яких містить зазначений текст
-    name = filters.CharFilter(field_name='name', lookup_expr='contains')
+    name_contains = filters.CharFilter(field_name='name', lookup_expr='contains')
